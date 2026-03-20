@@ -23,5 +23,21 @@ public class Log {
     @Column(length = 2000)
     private String message;
 
+    @Column(length = 2000)
+    private String normalizedMessage;
+
+    @Column(unique = true)
+    private String errorHash;
+
+    private int occurrenceCount;
+
     private LocalDateTime timestamp;
+
+    @Column(length = 2000)
+    private String aiRootCause;
+
+    @Column(length = 2000)
+    private String aiSolution;
+
+    private String severity; // LOW, MEDIUM, HIGH
 }

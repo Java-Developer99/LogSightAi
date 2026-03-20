@@ -1,5 +1,6 @@
 package com.logAnalyser.controller;
 
+import com.logAnalyser.LogDto;
 import com.logAnalyser.entities.Log;
 import com.logAnalyser.services.LogService;
 import lombok.RequiredArgsConstructor;
@@ -17,7 +18,13 @@ public class LogController {
     private final LogService logService;
 
     @PostMapping("/save")
-    public ResponseEntity<?> saveLog(@RequestBody Log log){
-        return  ResponseEntity.ok(logService.saveLog(log));
+    public ResponseEntity<?> saveLog(@RequestBody LogDto request) {
+
+        Log log = new Log();
+        log.setServiceName(request.getServiceName());
+        log.setLogLevel(request.getLogLevel());
+        log.setMessage(request.getMessage());
+
+        return ResponseEntity.ok(logService.saveLog(log));
     }
 }
